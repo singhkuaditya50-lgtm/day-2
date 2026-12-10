@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Madam Ji 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ffb6d5,#e8b5ff,#ffc5df);
+    color: #92245e;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+section {
+    padding: 65px 16px;
+    position: relative;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+}
+
+h2 {
+    font-size: 38px;
+    margin-bottom: 22px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 0;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Intro */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 10vw, 85px);
+    color: #e62c83;
+    text-shadow: 0 0 20px #fff;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.06); }
+}
+
+.cake {
+    font-size: 85px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.hero p {
+    margin: 15px;
+    font-size: 17px;
+}
+
+.main-btn {
+    background: linear-gradient(45deg,#ed3288,#a64bdb);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 6px 20px #d45d9d77;
+    margin-top: 15px;
+}
+
+/* Cards */
+
+.card {
+    background: rgba(255,255,255,.88);
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 28px 20px;
+    max-width: 650px;
+    margin: 20px auto;
+    box-shadow: 0 10px 35px #b5488440;
+    position: relative;
+    z-index: 1;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 2.1;
+}
+
+.message p {
+    margin: 15px 0;
+}
+
+.pink {
+    color: #e72d86;
+    font-weight: 700;
+}
+
+.big {
+    font-size: 22px;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Games */
+
+.game-box {
+    background: #fff1f8;
+    border-radius: 20px;
+    padding: 20px 12px;
+    margin: 18px 0;
+}
+
+.game-box h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #d32b7a;
+}
+
+.choice {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 10px auto;
+    padding: 13px;
+    border-radius: 30px;
+    background: white;
+    color: #a52d69;
+    border: 2px solid #ffc0db;
+    font-size: 15px;
+}
+
+.choice:hover {
+    background: #ffe0ef;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #df3684;
+    min-height: 30px;
+}
+
+input[type="text"] {
+    width: 90%;
+    max-width: 350px;
+    padding: 13px;
+    border: 2px solid #ffb3d4;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+    text-align: center;
+    margin: 10px;
+}
+
+/* Heart catcher */
+
+#playArea {
+    height: 300px;
+    max-width: 450px;
+    margin: 15px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(#ffe6f2,#f2d8ff);
+    border: 2px dashed #e78ab9;
+}
+
+#catchHeart {
+    position: absolute;
+    font-size: 36px;
+    background: transparent;
+    display: none;
+    padding: 0;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+/* Final surprise */
+
+#secret {
+    display: none;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.finalText {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(30px,7vw,48px);
+    color: #e52c84;
+    margin: 20px 0;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 10px;
+    height: 14px;
+    z-index: 100;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 30px;
+    color: #9a2861;
+    font-size: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media(max-width:480px) {
+    section { padding: 45px 12px; }
+    h2 { font-size: 32px; }
+    .card { padding: 23px 14px; }
+    .message { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday<br>Madam Ji 💗</h1>
+    <p>To my favourite human, my Cookie, my Devi jiiii 🥹🫶</p>
+    <p>A little surprise made with lots and lots of love.</p>
+    <button class="main-btn" onclick="startSurprise()">
+        Open Your Surprise 💌
+    </button>
+</section>
+
+<!-- BIRTHDAY MESSAGE -->
+
+<section id="letter">
+    <h2>A Letter For You 💌</h2>
+
+    <div class="card message">
+
+        <p class="pink big">
+            Ooe madam ji, this day is very special !!
+        </p>
+
+        <p>
+            Yes my Loveeeeee myyyyy Darling<br>
+            Myyy Madam jiii My Cookie My Devi jiiii.
+        </p>
+
+        <p class="pink">
+            Mwahhhhhh Mwahhhhhh 🫶🫶😭💗
+        </p>
+
+        <p>
+            Weeeee areee such a great couple<br>
+            Touch wood 🧿<br>
+            Always stayy happy my darling 💗💗😭🫶.
+        </p>
+
+        <p>
+            Youuuu areee myyy safeee placeeee.
+        </p>
+
+        <p class="pink">
+            Myyyy Heartttt 💗💗😭🫶
+        </p>
+
+        <p>
+            You came over occupied my heart 🫶😭😭💗💗
+        </p>
+
+        <p class="pink">
+            Mwahhhhhh Mwahhhhhh 💗💗😭🫶.
+        </p>
+
+        <div class="finalText">
+            Happy Birthday Madam Jiiii 🎂💗
+        </div>
+
+        <p>Forever and always, my love 🫶</p>
+    </div>
+</section>
+
+<!-- GAME 1 -->
+
+<section>
+    <h2>Game 1: Catch My Love 💗</h2>
+
+    <div class="card">
+        <p>Catch as many hearts as you can in 15 seconds!</p>
+        <p>Ready Madam Ji? 😭</p>
+
+        <div class="score">
+            Score: <span id="score">0</span> |
+            Time: <span id="time">15</span>s
+        </div>
+
+        <div id="playArea">
+            <button id="catchHeart" onclick="catchIt()">💗</button>
+        </div>
+
+        <button class="main-btn" onclick="startGame()">Start Game 🎮</button>
+        <div class="result" id="gameResult"></div>
+    </div>
+</section>
+
+<!-- GAME 2 -->
+
+<section>
+    <h2>Game 2: How Well Do You Know Us? 🥹</h2>
+
+    <div class="card">
+        <div class="game-box">
+            <h3 id="question">Question 1 💗</h3>
+            <p id="questionText">Who is the cutest person in this relationship?</p>
+
+            <div id="answers"></div>
+            <div class="result" id="quizResult"></div>
+        </div>
+
+        <p id="quizProgress">Question 1 of 5</p>
+    </div>
+</section>
+
+<!-- GAME 3 -->
+
+<section>
+    <h2>Game 3: A Few Cute Questions 🫶</h2>
+
+    <div class="card">
+
+        <div class="game-box">
+            <h3>Question 1 💗</h3>
+            <p>Would you choose me again in every lifetime?</p>
+            <button class="choice" onclick="answer('Awww! I would choose you in every universe 😭💗')">YESSS, EVERY TIME 😭</button>
+            <button class="choice" onclick="answer('Too late madam ji, you are stuck with me forever! 😂💗')">NO ESCAPE FROM YOU 😂</button>
+        </div>
+
+        <div class="game-box">
+            <h3>Question 2 🥹</h3>
+            <p>What would you like right now?</p>
+            <button class="choice" onclick="answer('Sending you unlimited virtual hugs and kisses! 🫂💋')">A BIG HUG 🫂</button>
+            <button class="choice" onclick="answer('Mwahhhhh! Unlimited kisses coming your way! 💋')">UNLIMITED KISSES 💋</button>
+            <button class="choice" onclick="answer('One lifetime of cuddles reserved for you! 🥹')">CUDDLES FOREVER 💗</button>
+        </div>
+
+        <div class="game-box">
+            <h3>Question 3 😭</h3>
+            <p>Who loves whom more?</p>
+            <button class="choice" onclick="answer('Impossible question! We both love each other endlessly! 💗')">I LOVE YOU MORE!</button>
+            <button class="choice" onclick="answer('No competition, my darling. We both win! 🫶')">YOU LOVE ME MORE!</button>
+        </div>
+
+        <div class="game-box">
+            <h3>Question 4 💗</h3>
+            <p>Will you stay my Madam Ji forever?</p>
+            <button class="choice" onclick="answer('YAYYYYY! My Madam Ji forever and ever! 😭💗')">FOREVERRRRR 🫶</button>
+        </div>
+
+        <div class="result" id="cuteResult"></div>
+    </div>
+</section>
+
+<!-- PERSONAL ANSWER -->
+
+<section>
+    <h2>One Last Thing, Madam Ji 💌</h2>
+
+    <div class="card">
+        <p>What is one thing you want us to do together? 🥹💗</p>
+
+        <input type="text" id="dream" placeholder="Tell me your little dream...">
+
+        <br>
+        <button class="main-btn" onclick="saveDream()">Send My Answer 💗</button>
+
+        <div class="result" id="dreamResult"></div>
+    </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section>
+    <h2>One Last Surprise 🎁</h2>
+
+    <div class="card">
+        <div style="font-size:65px">🎁💗</div>
+
+        <p>Madam Ji, there's something I want to tell you...</p>
+
+        <button class="main-btn" onclick="finalSurprise()">
+            Open Your Gift 🎀
+        </button>
+
+        <div id="secret">
+            <div class="finalText">
+                I LOVEEEE YOUUU SOOO MUCHHHH 😭💗
+            </div>
+
+            <p>
+                You are my favourite chapter,<br>
+                my happiest feeling,<br>
+                and my forever person. 🫶
+            </p>
+
+            <div class="finalText">
+                HAPPY BIRTHDAY MADAM JIIII 🎂💗😭🫶
+            </div>
+
+            <p>MWAHHHHHHHHHHH 💋💋💋</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    Made with infinite love, just for Madam Ji 💗<br>
+    Touch wood 🧿 Forever us 🫶
+</footer>
+
+<script>
+
+// FLOATING HEARTS
+
+const emojis = ["💗","💕","💖","🫶","💘","❤️"];
+
+function floatingHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (5+Math.random()*5)+"s";
+    h.style.fontSize = (18+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+}
+
+setInterval(floatingHeart,450);
+
+
+// CONFETTI
+
+function celebrate() {
+    const colors = ["#ff4d94","#ffdb70","#c77dff","#fff","#ff85b5"];
+
+    for(let i=0;i<150;i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100+"vw";
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDelay = Math.random()*1.5+"s";
+        c.style.borderRadius = Math.random()>.5?"50%":"2px";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+
+function startSurprise() {
+    celebrate();
+    document.getElementById("letter").scrollIntoView({behavior:"smooth"});
+}
+
+
+// GAME 1: CATCH HEARTS
+
+let score = 0;
+let timeLeft = 15;
+let gameTimer;
+let heartTimer;
+let playing = false;
+
+function moveHeart() {
+    const heart = document.getElementById("catchHeart");
+    const area = document.getElementById("playArea");
+
+    heart.style.left = Math.random()*(area.clientWidth-45)+"px";
+    heart.style.top = Math.random()*(area.clientHeight-45)+"px";
+}
+
+function catchIt() {
+    if(!playing) return;
+
+    score++;
+    document.getElementById("score").innerText = score;
+    moveHeart();
+}
+
+function startGame() {
+    if(playing) return;
+
+    score = 0;
+    timeLeft = 15;
+    playing = true;
+
+    document.getElementById("score").innerText = 0;
+    document.getElementById("time").innerText = 15;
+    document.getElementById("gameResult").innerText = "Catch them all! 💗";
+
+    const heart = document.getElementById("catchHeart");
+    heart.style.display = "block";
+    moveHeart();
+
+    heartTimer = setInterval(moveHeart,900);
+
+    gameTimer = setInterval(()=>{
+        timeLeft--;
+        document.getElementById("time").innerText = timeLeft;
+
+        if(timeLeft<=0) {
+            clearInterval(gameTimer);
+            clearInterval(heartTimer);
+            playing = false;
+            heart.style.display = "none";
+
+            document.getElementById("gameResult").innerText =
+            "You caught "+score+" hearts! Just like you caught mine! 😭💗";
+
+            celebrate();
+        }
+    },1000);
+}
+
+
+// GAME 2: COUPLE QUIZ
+
+const questions = [
+    {
+        q:"Who is the cutest person in this relationship?",
+        a:["Madam Ji obviously 💗","Me obviously 😂","Both of us 🫶"],
+        correct:0
+    },
+    {
+        q:"What is our relationship's secret ingredient?",
+        a:["Love and trust 💗","Unlimited drama 😂","Mwahhhhh kisses 💋"],
+        correct:0
+    },
+    {
+        q:"Who deserves unlimited hugs?",
+        a:["Madam Ji 🫂","Madam Ji again 🫂","Definitely Madam Ji 😭"],
+        correct:0
+    },
+    {
+        q:"What does Touch Wood mean for us?",
+        a:["Stay happy together 🧿","No nazar please 🧿","Both of these 💗"],
+        correct:2
+    },
+    {
+        q:"What's the best future plan?",
+        a:["Stay together forever 💗","Make more memories 🥹","All of the above 🫶"],
+        correct:2
+    }
+];
+
+let qIndex = 0;
+let correctAnswers = 0;
+
+function loadQuestion() {
+    const q = questions[qIndex];
+
+    document.getElementById("question").innerText =
+        "Question "+(qIndex+1)+" 💗";
+
+    document.getElementById("questionText").innerText = q.q;
+    document.getElementById("quizProgress").innerText =
+        "Question "+(qIndex+1)+" of "+questions.length;
+
+    const box = document.getElementById("answers");
+    box.innerHTML = "";
+
+    q.a.forEach((answer,index)=>{
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.innerText = answer;
+
+        btn.onclick = ()=> {
+            if(index===q.correct) {
+                correctAnswers++;
+                document.getElementById("quizResult").innerText =
+                    "YAYYYYY! Correct answer! 😭💗";
+            } else {
+                document.getElementById("quizResult").innerText =
+                    "Cute try Madam Ji! 🥹💗";
+            }
+
+            qIndex++;
+
+            setTimeout(()=>{
+                if(qIndex<questions.length) {
+                    loadQuestion();
+                } else {
+                    document.getElementById("question").innerText =
+                        "YOU DID ITTTT! 🎉";
+
+                    document.getElementById("questionText").innerText =
+                        "You got "+correctAnswers+" out of 5 correct!";
+
+                    document.getElementById("answers").innerHTML =
+                        "<p class='finalText'>You're my favourite person anyway! 💗</p>";
+
+                    document.getElementById("quizProgress").innerText =
+                        "Quiz completed 🫶";
+
+                    celebrate();
+                }
+            },900);
+        };
+
+        box.appendChild(btn);
+    });
+}
+
+loadQuestion();
+
+
+// GAME 3: ROMANTIC ANSWERS
+
+function answer(message) {
+    document.getElementById("cuteResult").innerText = message;
+    celebrate();
+}
+
+
+// PERSONAL DREAM
+
+function saveDream() {
+    const dream = document.getElementById("dream").value.trim();
+
+    if(!dream) {
+        document.getElementById("dreamResult").innerText =
+            "Madam Ji, tell me your dream first! 🥹";
+        return;
+    }
+
+    document.getElementById("dreamResult").innerText =
+        "Awww! I want to make that dream come true with you! 💗🫶";
+    celebrate();
+}
+
+
+// FINAL GIFT
+
+function finalSurprise() {
+    document.getElementById("secret").style.display = "block";
+    celebrate();
+
+    document.getElementById("secret").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+</script>
+
+</body>
+</html>
